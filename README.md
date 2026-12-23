@@ -16,15 +16,15 @@ NCSA Common Puppet Profiles - configure NCSA Service backups
 
 ## Description
 
-This puppet profile customizes a host to install and configure ICI-ASD's service backups. 
-See https://wiki.ncsa.illinois.edu/display/ICI/NCSA+Service+Backups
+This puppet profile customizes a host to install and configure server backups.
+See https://wiki.ncsa.illinois.edu/x/UAGECw
 
 
 ## Setup
 
 ### Backup Clients
 
-Generally only clients that use a **puppet profile** class that needs backups should be configured for backups. 
+Generally only clients that use a **puppet profile** class that needs backups should be configured for backups.
 So to setup a backup client in a **puppet profile** class for a service 1) include `profile_backup::client` and 2) add a backup job:
 ```
 if ( lookup('profile_backup::client::enabled') ) {

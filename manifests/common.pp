@@ -8,7 +8,7 @@
 #
 # @param pip_proxy
 #   Optional proxy server for pip configuration
-#   
+#
 # @example
 #   include profile_backup::common
 class profile_backup::common (

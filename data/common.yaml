@@ -24,6 +24,7 @@ profile_backup::client::servers:
   - "service-backup03.internal.ncsa.edu"
   - "service-backup04.internal.ncsa.edu"
 profile_backup::client::ssh_key_type: "ssh-rsa"
+profile_backup::client::telegraf_monitoring_enabled: true
 profile_backup::client::verify_cron_schedule:
   hour: 5
   minute: 0

@@ -4,6 +4,6 @@
 
 LAST_RUN='/var/log/backup_check_last_run'
 
-/root/backup/borg_check.sh 2>&1 | tee $LAST_RUN | logger -s -t backup_check
+<%= @work_directory %>/borg_check.sh 2>&1 | tee $LAST_RUN | logger -s -t backup_check
 
 # rsyslog WILL BE CONFIGURED TO WATCH $last_run FILE

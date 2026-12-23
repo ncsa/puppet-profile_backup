@@ -49,6 +49,11 @@
 # @param work_directory
 #   Directory path where backup scripts and jobs are located
 #
+# @param telegraf_monitoring_enabled
+#   Enable if telegraf is installed and you want to monitor backup status
+#   using telegraf. Note this module does not install telegraf. It must already
+#   be on the system.
+#
 # @example
 #   include profile_backup::client
 class profile_backup::client (
@@ -65,6 +70,7 @@ class profile_backup::client (
   String $ssh_key_type,
   Hash $verify_cron_schedule,
   String $work_directory,
+  Boolean $telegraf_monitoring_enabled,
 ) {
   if ( $enabled) {
     include profile_backup::common
@@ -158,26 +164,28 @@ class profile_backup::client (
     # SETUP RSYSLOG TO WATCH THE last_run FILES
 
     # MONITORING VIA TELEGRAF
-    file { '/etc/telegraf/scripts/backup.sh':
-      ensure  => file,
-      owner   => 'root',
-      group   => 'telegraf',
-      mode    => '0750',
-      content => template('profile_backup/telegraf_backup.sh.erb'),
-    }
-    telegraf::input { 'backup':
-      plugin_type => 'exec',
-      options     => [
-        {
-          command     => '/etc/telegraf/scripts/backup.sh',
-          data_format => 'influx',
-          interval    => $telegraf_interval,
-          timeout     => '30s',
-        },
-      ],
-      require     => [
-        File['/etc/telegraf/scripts/backup.sh'],
-      ],
+    if ( $telegraf_monitoring_enabled ) {
+      file { '/etc/telegraf/scripts/backup.sh':
+        ensure  => file,
+        owner   => 'root',
+        group   => 'telegraf',
+        mode    => '0750',
+        content => template('profile_backup/telegraf_backup.sh.erb'),
+      }
+      telegraf::input { 'backup':
+        plugin_type => 'exec',
+        options     => [
+          {
+            command     => '/etc/telegraf/scripts/backup.sh',
+            data_format => 'influx',
+            interval    => $telegraf_interval,
+            timeout     => '30s',
+          },
+        ],
+        require     => [
+          File['/etc/telegraf/scripts/backup.sh'],
+        ],
+      }
     }
 
     if $network_interface {
